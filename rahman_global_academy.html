@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahman Global Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --gold: #C9A84C; --gold-light: #E8C97A;
+      --green-dark: #1A3C2E; --green-mid: #2D6A4F; --green-light: #40916C;
+      --cream: #FAF6EF; --cream-2: #F0EAD6;
+      --text-dark: #1C1C1C; --text-mid: #4A4A4A;
+    }
+    body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+    nav {
+      background: var(--green-dark); padding: 16px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-family: 'Amiri', serif; color: var(--gold); font-size: 22px; font-weight: 700; }
+    .logo span { color: #fff; font-weight: 400; }
+    .nav-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; }
+    .nav-links a { color: #ccc; text-decoration: none; font-size: 14px; font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .hero-inner {
+      background: var(--green-dark);
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23C9A84C' fill-opacity='0.05'%3E%3Cpath d='M40 0l40 40-40 40L0 40z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      padding: 80px 40px 70px; text-align: center;
+    }
+    .hero-ornament { font-family: 'Amiri', serif; font-size: 48px; color: var(--gold); opacity: 0.4; display: block; margin-bottom: 8px; letter-spacing: 8px; }
+    .hero h1 { font-family: 'Amiri', serif; font-size: 52px; color: #fff; line-height: 1.15; margin-bottom: 8px; }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .hero-sub { font-size: 15px; color: #aaa; letter-spacing: 3px; text-transform: uppercase; font-weight: 300; margin-bottom: 20px; }
+    .hero-desc { font-size: 16px; color: #ccc; max-width: 520px; margin: 0 auto 32px; line-height: 1.8; font-weight: 300; }
+    .hero-btn {
+      display: inline-block; background: var(--gold); color: var(--green-dark);
+      padding: 13px 36px; border-radius: 2px; font-weight: 700; font-size: 14px;
+      letter-spacing: 1px; text-transform: uppercase; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s;
+    }
+    .hero-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .divider { display: flex; align-items: center; gap: 16px; padding: 48px 40px 0; max-width: 960px; margin: 0 auto; }
+    .divider-line { flex: 1; height: 1px; background: var(--cream-2); }
+    .divider-star { color: var(--gold); font-size: 20px; font-family: 'Amiri', serif; }
+
+    /* CATEGORY TABS */
+    .cat-tabs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 32px; }
+    .cat-tab {
+      padding: 7px 18px; border-radius: 2px; border: 1px solid var(--cream-2);
+      background: #fff; color: var(--text-mid); font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px;
+    }
+    .cat-tab.active, .cat-tab:hover { background: var(--green-dark); color: var(--gold); border-color: var(--green-dark); }
+
+    section.courses { padding: 40px 40px 60px; max-width: 1060px; margin: 0 auto; }
+    .section-title { font-family: 'Amiri', serif; font-size: 34px; color: var(--green-dark); text-align: center; margin-bottom: 6px; }
+    .section-sub { text-align: center; color: var(--text-mid); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 20px; }
+    .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .course-card {
+      background: #fff; border: 1px solid var(--cream-2); border-top: 3px solid var(--gold);
+      border-radius: 2px; padding: 24px 20px 20px; transition: box-shadow 0.2s, transform 0.2s; position: relative; overflow: hidden;
+    }
+    .course-card::before { content: ''; position: absolute; top: 0; right: 0; width: 50px; height: 50px; background: var(--cream); clip-path: polygon(100% 0, 0 0, 100% 100%); }
+    .course-card:hover { box-shadow: 0 8px 32px rgba(26,60,46,0.10); transform: translateY(-3px); }
+    .course-icon { width: 40px; height: 40px; background: var(--green-dark); border-radius: 2px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; color: var(--gold); font-size: 18px; }
+    .course-title { font-family: 'Amiri', serif; font-size: 18px; color: var(--green-dark); margin-bottom: 6px; line-height: 1.3; }
+    .course-duration { font-size: 12px; color: var(--gold); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+    .course-desc { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+    .card-bottom { display: flex; align-items: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .course-tag { display: inline-block; background: var(--cream); color: var(--green-mid); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; border: 1px solid var(--cream-2); }
+    .enroll-btn-card {
+      display: inline-block; background: var(--green-dark); color: var(--gold);
+      font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 2px; border: none; cursor: pointer; transition: background 0.2s;
+    }
+    .enroll-btn-card:hover { background: var(--green-mid); }
+
+    /* DINIYAT SECTION */
+    .diniyat-section { background: #fff; border-top: 1px solid var(--cream-2); padding: 60px 40px; }
+    .diniyat-inner { max-width: 1060px; margin: 0 auto; }
+    .diniyat-section .section-title { color: var(--green-dark); }
+    .diniyat-badge {
+      display: inline-block; background: var(--green-dark); color: var(--gold);
+      font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 2px; margin-bottom: 20px;
+    }
+    .diniyat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 28px; }
+    .diniyat-card {
+      background: var(--cream); border: 1px solid var(--cream-2); border-left: 4px solid var(--gold);
+      border-radius: 2px; padding: 20px 16px; text-align: center; transition: box-shadow 0.2s;
+    }
+    .diniyat-card:hover { box-shadow: 0 4px 16px rgba(26,60,46,0.08); }
+    .diniyat-level { font-family: 'Amiri', serif; font-size: 22px; color: var(--green-dark); margin-bottom: 4px; }
+    .diniyat-name { font-size: 13px; font-weight: 700; color: var(--text-mid); margin-bottom: 8px; }
+    .diniyat-year { font-size: 12px; color: var(--gold); font-weight: 700; }
+
+    .why-section {
+      background: var(--green-dark);
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Cpath d='M20 0l20 20-20 20L0 20z'/%3E%3C/g%3E%3C/svg%3E");
+      padding: 60px 40px;
+    }
+    .why-inner { max-width: 960px; margin: 0 auto; }
+    .why-section .section-title { color: #fff; }
+    .why-section .section-sub { color: #999; }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-top: 36px; }
+    .why-item { text-align: center; padding: 24px 16px; border: 1px solid rgba(201,168,76,0.2); border-radius: 2px; }
+    .why-num { font-family: 'Amiri', serif; font-size: 38px; color: var(--gold); line-height: 1; margin-bottom: 8px; }
+    .why-label { font-size: 13px; color: #bbb; font-weight: 300; line-height: 1.6; }
+
+    .contact-section { padding: 60px 40px; max-width: 700px; margin: 0 auto; text-align: center; }
+    .contact-box { background: #fff; border: 1px solid var(--cream-2); border-top: 4px solid var(--gold); border-radius: 2px; padding: 40px 40px 36px; }
+    .contact-box p { color: var(--text-mid); font-size: 15px; line-height: 1.8; margin-bottom: 24px; }
+    .contact-info { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+    .contact-row { display: flex; align-items: flex-start; gap: 12px; justify-content: center; }
+    .contact-row i { color: var(--gold); font-size: 18px; margin-top: 2px; }
+    .contact-row span { font-size: 14px; color: var(--text-mid); font-weight: 600; text-align: left; line-height: 1.6; }
+    footer { background: #111; color: #888; text-align: center; padding: 24px; font-size: 13px; border-top: 2px solid var(--gold); }
+    .footer-logo { font-family: 'Amiri', serif; color: var(--gold); font-size: 18px; margin-bottom: 6px; }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.65); z-index: 999;
+      align-items: flex-start; justify-content: center; padding: 20px;
+      overflow-y: auto;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: #fff; border-radius: 4px; border-top: 4px solid var(--gold);
+      width: 100%; max-width: 620px; margin: auto;
+      padding: 36px 32px 28px; position: relative;
+      animation: modalIn 0.25s ease;
+    }
+    @keyframes modalIn { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text-mid); }
+    .modal-close:hover { color: var(--text-dark); }
+    .modal-title { font-family: 'Amiri', serif; font-size: 26px; color: var(--green-dark); margin-bottom: 4px; }
+    .modal-sub { font-size: 13px; color: var(--text-mid); margin-bottom: 20px; }
+    .form-section-head {
+      font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--green-dark); border-bottom: 1px solid var(--cream-2);
+      padding-bottom: 6px; margin: 20px 0 14px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-mid); margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px 14px; border: 1px solid var(--cream-2);
+      border-radius: 2px; font-family: 'Nunito', sans-serif; font-size: 14px;
+      color: var(--text-dark); background: #fff; transition: border 0.2s; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green-mid); }
+    .form-group textarea { resize: vertical; min-height: 70px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .submit-btn {
+      width: 100%; background: var(--green-dark); color: var(--gold);
+      border: none; padding: 14px; border-radius: 2px;
+      font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
+      transition: background 0.2s; margin-top: 12px;
+    }
+    .submit-btn:hover { background: var(--green-mid); }
+    .submit-btn:disabled { background: #aaa; cursor: not-allowed; }
+    .form-error { color: #c0392b; font-size: 13px; margin-bottom: 10px; display: none; }
+
+    .success-box { display: none; text-align: center; padding: 20px 0; }
+    .success-box.active { display: block; }
+    .success-icon { font-size: 56px; color: var(--green-light); margin-bottom: 12px; }
+    .success-title { font-family: 'Amiri', serif; font-size: 26px; color: var(--green-dark); margin-bottom: 8px; }
+    .success-msg { font-size: 14px; color: var(--text-mid); line-height: 1.9; }
+
+    @media (max-width: 640px) {
+      nav { padding: 14px 20px; flex-direction: column; gap: 12px; }
+      .hero h1 { font-size: 36px; }
+      .hero-inner { padding: 50px 20px; }
+      section.courses, .diniyat-section { padding: 30px 20px 40px; }
+      .form-row, .form-row-3 { grid-template-columns: 1fr; }
+      .modal { padding: 28px 16px 24px; }
+      .contact-section { padding: 40px 20px; }
+      .contact-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Rahman <span>Global Academy</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#diniyat">Diniyat</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#" onclick="openModal(''); return false;" style="color:var(--gold);">Enroll Now</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-ornament">✦ ✦ ✦</span>
+    <h1>Rahman<br><em>Global Academy</em></h1>
+    <p class="hero-sub">Knowledge • Faith • Excellence</p>
+    <p class="hero-desc">Empowering students with Islamic education, language mastery, and professional skills rooted in values and purpose.</p>
+    <button class="hero-btn" onclick="openModal('')">Enroll Now</button>
+  </div>
+</div>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <span class="divider-star">✦</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- PROFESSIONAL COURSES -->
+<section class="courses" id="courses">
+  <p class="section-sub">Professional & Language Courses</p>
+  <h2 class="section-title">Our Courses</h2>
+
+  <div class="cat-tabs">
+    <div class="cat-tab active" onclick="filterCat('all', this)">All Courses</div>
+    <div class="cat-tab" onclick="filterCat('islamic', this)">Islamic</div>
+    <div class="cat-tab" onclick="filterCat('language', this)">Language</div>
+    <div class="cat-tab" onclick="filterCat('finance', this)">Finance</div>
+  </div>
+
+  <div class="courses-grid" id="coursesGrid">
+
+    <div class="course-card" data-cat="finance">
+      <div class="course-icon"><i class="ti ti-building-bank"></i></div>
+      <div class="course-title">Islamic Banking</div>
+      <div class="course-duration">⏱ 1 Year Course</div>
+      <p class="course-desc">Halal finance, Riba-free transactions, and Islamic economic systems used globally.</p>
+      <div class="card-bottom">
+        <span class="course-tag">Finance</span>
+        <button class="enroll-btn-card" onclick="openModal('Islamic Banking')">Enroll</button>
+      </div>
+    </div>
+
+    <div class="course-card" data-cat="language">
+      <div class="course-icon"><i class="ti ti-language"></i></div>
+      <div class="course-title">Arabic Master</div>
+      <div class="course-duration">⏱ 1 Year Course</div>
+      <p class="course-desc">Advanced Arabic covering grammar, vocabulary, and fluent communication for professional use.</p>
+      <div class="card-bottom">
+        <span class="course-tag">Advanced</span>
+        <button class="enroll-btn-card" onclick="openModal('Arabic Master')">Enroll</button>
+      </div>
+    </div>
+
+    <div class="course-card" data-cat="language">
+      <div class="course-icon"><i class="ti ti-abc"></i></div>
+      <div class="course-title">Arabic Basic Course</div>
+      <div class="course-duration">⏱ 6 Months Course</div>
+      <p class="course-desc">Beginner-friendly introduction to Arabic script, basic vocabulary, and conversational phrases.</p>
+      <div class="card-bottom">
+        <span class="course-tag">Beginner</span>
+        <button class="enroll-btn-card" onclick="openModal('Arabic Basic Course')">Enroll</button>
+      </div>
+    </div>
+
+    <div class="course-card" data-cat="language">
+      <div class="course-icon"><i class="ti ti-pencil"></i></div>
+      <div class="course-title">Urdu Language Basic</div>
+      <div class="course-duration">⏱ 6 Months Course</div>
+      <p class="course-desc">Learn Urdu reading, writing, and speaking from the ground up in a structured manner.</p>
+      <div class="card-bottom">
+        <span class="course-tag">Beginner</span>
+        <button class="enroll-btn-card" onclick="openModal('Urdu Language Basic')">Enroll</button>
+      </div>
+    </div>
+
+    <div class="course-card" data-cat="islamic">
+      <div class="course-icon"><i class="ti ti-book"></i></div>
+      <div class="course-title">Quran Course</div>
+      <div class="course-duration">⏱ 1 Year Course</div>
+      <p class="course-desc">Structured Quran recitation, Tajweed rules, and memorization guided by qualified teachers.</p>
+      <div class="card-bottom">
+        <span class="course-tag">Islamic</span>
+        <button class="enroll-btn-card" onclick="openModal('Quran Course')">Enroll</button>
+      </div>
+    </div>
+
+    <div class="course-card" data-cat="islamic">
+      <div class="course-icon"><i class="ti ti-star"></i></div>
+      <div class="course-title">Hadis Special Course</div>
+      <div class="course-duration">⏱ 1 Year Course</div>
+      <p class="course-desc">In-depth study of Hadith sciences, authenticity, and application in daily Islamic life.</p>
+      <div class="card-bottom">
+        <span class="course-tag">Islamic</span>
+        <button class="enroll-btn-card" onclick="openModal('Hadis Special Course')">Enroll</button>
+      </div>
+    </div>
+
+    <div class="course-card" data-cat="islamic">
+      <div class="course-icon"><i class="ti ti-certificate"></i></div>
+      <div class="course-title">Fiqh Course</div>
+      <div class="course-duration">⏱ 1 Year Course</div>
+      <p class="course-desc">Islamic jurisprudence covering worship, transactions, and personal law based on Quran and Sunnah.</p>
+      <div class="card-bottom">
+        <span class="course-tag">Islamic</span>
+        <button class="enroll-btn-card" onclick="openModal('Fiqh Course')">Enroll</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DINIYAT SECTION -->
+<section class="diniyat-section" id="diniyat">
+  <div class="diniyat-inner">
+    <p class="section-sub">Special Program</p>
+    <h2 class="section-title">Diniyat Course</h2>
+    <div style="text-align:center; margin-bottom:8px;">
+      <span class="diniyat-badge">4 Year Full Program</span>
+    </div>
+    <p style="text-align:center; color:var(--text-mid); font-size:15px; max-width:560px; margin:0 auto 8px; line-height:1.8;">
+      A complete 4-year Islamic education program starting from Nursery level. Each year covers foundational to advanced Islamic knowledge.
+    </p>
+    <div class="diniyat-grid">
+      <div class="diniyat-card">
+        <div class="diniyat-level">Year 1</div>
+        <div class="diniyat-name">Nursery / KG</div>
+        <div class="diniyat-year">Foundation Level</div>
+        <button class="enroll-btn-card" style="margin-top:12px;" onclick="openModal('Diniyat - Year 1 (Nursery/KG)')">Enroll</button>
+      </div>
+      <div class="diniyat-card">
+        <div class="diniyat-level">Year 2</div>
+        <div class="diniyat-name">Class 1</div>
+        <div class="diniyat-year">Elementary Level</div>
+        <button class="enroll-btn-card" style="margin-top:12px;" onclick="openModal('Diniyat - Year 2 (Class 1)')">Enroll</button>
+      </div>
+      <div class="diniyat-card">
+        <div class="diniyat-level">Year 3</div>
+        <div class="diniyat-name">Class 2</div>
+        <div class="diniyat-year">Intermediate Level</div>
+        <button class="enroll-btn-card" style="margin-top:12px;" onclick="openModal('Diniyat - Year 3 (Class 2)')">Enroll</button>
+      </div>
+      <div class="diniyat-card">
+        <div class="diniyat-level">Year 4</div>
+        <div class="diniyat-name">Class 3</div>
+        <div class="diniyat-year">Advanced Level</div>
+        <button class="enroll-btn-card" style="margin-top:12px;" onclick="openModal('Diniyat - Year 4 (Class 3)')">Enroll</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="why-section">
+  <div class="why-inner">
+    <p class="section-sub">Why Choose Us</p>
+    <h2 class="section-title">Built on Strong Foundations</h2>
+    <div class="why-grid">
+      <div class="why-item"><div class="why-num">10+</div><div class="why-label">Expert courses by qualified instructors</div></div>
+      <div class="why-item"><div class="why-num">100%</div><div class="why-label">Islamic values in every program</div></div>
+      <div class="why-item"><div class="why-num">4 Yr</div><div class="why-label">Complete Diniyat program</div></div>
+      <div class="why-item"><div class="why-num">Online</div><div class="why-label">Flexible learning from anywhere</div></div>
+      <div class="why-item"><div class="why-num">✦</div><div class="why-label">Trusted by students worldwide</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="contact-section" id="contact">
+  <div class="contact-box">
+    <p class="section-sub" style="margin-bottom:6px;">Get in Touch</p>
+    <h2 class="section-title" style="margin-bottom:16px;">Contact Us</h2>
+    <p>Have questions? Reach out and we will guide you to the right course.</p>
+    <div class="contact-info">
+      <div class="contact-row"><i class="ti ti-brand-whatsapp"></i><span>+91 9027416983</span></div>
+      <div class="contact-row"><i class="ti ti-mail"></i><span>Sajidqasmi787054@gmail.com</span></div>
+      <div class="contact-row"><i class="ti ti-map-pin"></i><span>Sonapur Chariali, Near Pava Bridge,<br>North Lakhimpur, Assam - 787054, India</span></div>
+    </div>
+    <button class="hero-btn" onclick="openModal('')">Enroll Now</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Rahman Global Academy</div>
+  <p>© 2026 Rahman Global Academy. All rights reserved.</p>
+</footer>
+
+<!-- ENROLLMENT MODAL -->
+<div class="modal-overlay" id="enrollModal" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <div id="formSection">
+      <div class="modal-title">Course Enrollment</div>
+      <p class="modal-sub">Please fill all details carefully — we will confirm via WhatsApp &amp; Email</p>
+
+      <!-- STUDENT INFO -->
+      <div class="form-section-head">Student Information</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Student Full Name *</label>
+          <input type="text" id="f_name" placeholder="Full name" />
+        </div>
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date" id="f_dob" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" id="f_age" placeholder="e.g. 12" min="3" max="60" />
+        </div>
+        <div class="form-group">
+          <label>Gender *</label>
+          <select id="f_gender">
+            <option value="">-- Select --</option>
+            <option>Male</option>
+            <option>Female</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone / WhatsApp *</label>
+          <input type="tel" id="f_phone" placeholder="+91 XXXXX XXXXX" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="f_email" placeholder="your@email.com" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Student Qualification *</label>
+          <select id="f_qual">
+            <option value="">-- Select --</option>
+            <option>Below Class 5</option>
+            <option>Class 5 - 8</option>
+            <option>Class 9 - 10 (Matric)</option>
+            <option>Class 11 - 12 (Inter)</option>
+            <option>Graduate (BA/BSc/BCom)</option>
+            <option>Post Graduate</option>
+            <option>Hafiz-e-Quran</option>
+            <option>Alim/Fazil</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Caste / Category *</label>
+          <select id="f_caste">
+            <option value="">-- Select --</option>
+            <option>General</option>
+            <option>OBC</option>
+            <option>SC</option>
+            <option>ST</option>
+            <option>Minority</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- PARENT INFO -->
+      <div class="form-section-head">Parent / Guardian Information</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Father's Name *</label>
+          <input type="text" id="f_father" placeholder="Father's full name" />
+        </div>
+        <div class="form-group">
+          <label>Mother's Name</label>
+          <input type="text" id="f_mother" placeholder="Mother's full name" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Father's Qualification</label>
+          <select id="f_father_qual">
+            <option value="">-- Select --</option>
+            <option>Below Matric</option>
+            <option>Matric (Class 10)</option>
+            <option>Inter (Class 12)</option>
+            <option>Graduate</option>
+            <option>Post Graduate</option>
+            <option>Alim/Fazil</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mother's Qualification</label>
+          <select id="f_mother_qual">
+            <option value="">-- Select --</option>
+            <option>Below Matric</option>
+            <option>Matric (Class 10)</option>
+            <option>Inter (Class 12)</option>
+            <option>Graduate</option>
+            <option>Post Graduate</option>
+            <option>Alim/Fazil</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Guardian's Contact Number</label>
+        <input type="tel" id="f_guardian_phone" placeholder="Parent/Guardian phone" />
+      </div>
+
+      <!-- ADDRESS -->
+      <div class="form-section-head">Address Details</div>
+      <div class="form-group">
+        <label>Village / Mohalla / Area *</label>
+        <input type="text" id="f_village" placeholder="Village or locality name" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>District *</label>
+          <input type="text" id="f_district" placeholder="e.g. North Lakhimpur" />
+        </div>
+        <div class="form-group">
+          <label>State *</label>
+          <input type="text" id="f_state" placeholder="e.g. Assam" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Pin Code *</label>
+          <input type="text" id="f_pin" placeholder="e.g. 787054" maxlength="6" />
+        </div>
+        <div class="form-group">
+          <label>Country</label>
+          <input type="text" id="f_country" placeholder="India" value="India" />
+        </div>
+      </div>
+
+      <!-- COURSE -->
+      <div class="form-section-head">Course Selection</div>
+      <div class="form-group">
+        <label>Select Course *</label>
+        <select id="f_course">
+          <option value="">-- Choose a course --</option>
+          <optgroup label="Professional Courses">
+            <option>Islamic Banking (1 Year)</option>
+            <option>Arabic Master (1 Year)</option>
+            <option>Arabic Basic Course (6 Months)</option>
+            <option>Urdu Language Basic (6 Months)</option>
+            <option>Quran Course (1 Year)</option>
+            <option>Hadis Special Course (1 Year)</option>
+            <option>Fiqh Course (1 Year)</option>
+          </optgroup>
+          <optgroup label="Diniyat Program">
+            <option>Diniyat - Year 1 (Nursery/KG)</option>
+            <option>Diniyat - Year 2 (Class 1)</option>
+            <option>Diniyat - Year 3 (Class 2)</option>
+            <option>Diniyat - Year 4 (Class 3)</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Any Message or Question (Optional)</label>
+        <textarea id="f_msg" placeholder="Preferred timing, questions, etc."></textarea>
+      </div>
+
+      <div class="form-error" id="form-error"></div>
+      <button class="submit-btn" id="submitBtn" onclick="submitForm()">Submit Enrollment</button>
+    </div>
+
+    <div class="success-box" id="successSection">
+      <div class="success-icon"><i class="ti ti-circle-check"></i></div>
+      <div class="success-title">Enrollment Received!</div>
+      <p class="success-msg">
+        JazakAllahu Khayran! Your enrollment has been submitted.<br><br>
+        We will confirm your registration via <strong>WhatsApp</strong> and <strong>Email</strong> within 24 hours.<br><br>
+        <span style="color:var(--green-mid); font-weight:700;">Rahman Global Academy</span><br>
+        <span style="font-size:12px;">Sonapur Chariali, North Lakhimpur, Assam</span>
+      </p>
+      <button class="hero-btn" style="margin-top:20px;" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ADMIN_WHATSAPP = "919027416983";
+  const ADMIN_EMAIL = "Sajidqasmi787054@gmail.com";
+
+  function openModal(course) {
+    document.getElementById('enrollModal').classList.add('active');
+    document.getElementById('formSection').style.display = 'block';
+    document.getElementById('successSection').classList.remove('active');
+    document.getElementById('form-error').style.display = 'none';
+    if (course) document.getElementById('f_course').value = course;
+    document.body.style.overflow = 'hidden';
+    document.getElementById('enrollModal').scrollTop = 0;
+  }
+
+  function closeModal() {
+    document.getElementById('enrollModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('enrollModal')) closeModal();
+  }
+
+  function filterCat(cat, el) {
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.course-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+    });
+  }
+
+  function submitForm() {
+    const g = id => document.getElementById(id).value.trim();
+    const name = g('f_name'), phone = g('f_phone'), course = g('f_course');
+    const errEl = document.getElementById('form-error');
+    if (!name || !phone || !course) {
+      errEl.textContent = 'Please fill in Student Name, Phone, and Course.';
+      errEl.style.display = 'block';
+      return;
+    }
+    errEl.style.display = 'none';
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true; btn.textContent = 'Sending...';
+
+    const waText = encodeURIComponent(
+      `📚 *New Enrollment - Rahman Global Academy*\n\n` +
+      `👤 *Student Name:* ${name}\n` +
+      `🎂 *Age/DOB:* ${g('f_age')} / ${g('f_dob') || 'N/A'}\n` +
+      `🚻 *Gender:* ${g('f_gender') || 'N/A'}\n` +
+      `📱 *Phone:* ${phone}\n` +
+      `📧 *Email:* ${g('f_email') || 'N/A'}\n` +
+      `🎓 *Qualification:* ${g('f_qual') || 'N/A'}\n` +
+      `🏷️ *Category:* ${g('f_caste') || 'N/A'}\n\n` +
+      `👨 *Father's Name:* ${g('f_father') || 'N/A'}\n` +
+      `👩 *Mother's Name:* ${g('f_mother') || 'N/A'}\n` +
+      `📚 *Father's Qual:* ${g('f_father_qual') || 'N/A'}\n` +
+      `📚 *Mother's Qual:* ${g('f_mother_qual') || 'N/A'}\n` +
+      `📞 *Guardian Phone:* ${g('f_guardian_phone') || 'N/A'}\n\n` +
+      `🏡 *Village/Area:* ${g('f_village') || 'N/A'}\n` +
+      `🏙️ *District:* ${g('f_district') || 'N/A'}\n` +
+      `🗺️ *State:* ${g('f_state') || 'N/A'}\n` +
+      `📮 *Pin Code:* ${g('f_pin') || 'N/A'}\n` +
+      `🌍 *Country:* ${g('f_country') || 'India'}\n\n` +
+      `📖 *Course Selected:* ${course}\n` +
+      `💬 *Message:* ${g('f_msg') || 'None'}\n\n` +
+      `_Sent from Rahman Global Academy website_`
+    );
+
+    const emailSubject = encodeURIComponent(`New Enrollment: ${name} - ${course}`);
+    const emailBody = encodeURIComponent(
+      `NEW ENROLLMENT - RAHMAN GLOBAL ACADEMY\n` +
+      `========================================\n\n` +
+      `STUDENT INFORMATION\n` +
+      `Name: ${name}\nAge/DOB: ${g('f_age')} / ${g('f_dob') || 'N/A'}\nGender: ${g('f_gender') || 'N/A'}\n` +
+      `Phone: ${phone}\nEmail: ${g('f_email') || 'N/A'}\n` +
+      `Qualification: ${g('f_qual') || 'N/A'}\nCategory: ${g('f_caste') || 'N/A'}\n\n` +
+      `PARENT INFORMATION\n` +
+      `Father: ${g('f_father') || 'N/A'} (${g('f_father_qual') || 'N/A'})\n` +
+      `Mother: ${g('f_mother') || 'N/A'} (${g('f_mother_qual') || 'N/A'})\n` +
+      `Guardian Phone: ${g('f_guardian_phone') || 'N/A'}\n\n` +
+      `ADDRESS\n` +
+      `Village/Area: ${g('f_village') || 'N/A'}\nDistrict: ${g('f_district') || 'N/A'}\n` +
+      `State: ${g('f_state') || 'N/A'}\nPin: ${g('f_pin') || 'N/A'}\nCountry: ${g('f_country') || 'India'}\n\n` +
+      `COURSE SELECTED: ${course}\n` +
+      `MESSAGE: ${g('f_msg') || 'None'}\n\n` +
+      `Sent from Rahman Global Academy website`
+    );
+
+    window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${waText}`, '_blank');
+    setTimeout(() => {
+      window.open(`mailto:${ADMIN_EMAIL}?subject=${emailSubject}&body=${emailBody}`, '_blank');
+    }, 1000);
+    setTimeout(() => {
+      document.getElementById('formSection').style.display = 'none';
+      document.getElementById('successSection').classList.add('active');
+      btn.disabled = false; btn.textContent = 'Submit Enrollment';
+    }, 1500);
+  }
+</script>
+</body>
+</html>
